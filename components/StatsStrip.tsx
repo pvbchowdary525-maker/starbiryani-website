@@ -1,7 +1,7 @@
 "use client";
 
 import React from "react";
-import { motion } from "motion/react";
+import { motion, Variants } from "motion/react";
 
 const STATS = [
   "24-hour hand marination.",
@@ -12,7 +12,7 @@ const STATS = [
 ];
 
 export default function StatsStrip() {
-  const containerVariants = {
+  const containerVariants: Variants = {
     hidden: {},
     visible: {
       transition: {
@@ -21,7 +21,7 @@ export default function StatsStrip() {
     },
   };
 
-  const itemVariants = {
+  const itemVariants: Variants = {
     hidden: { opacity: 0, x: -30 },
     visible: {
       opacity: 1,
