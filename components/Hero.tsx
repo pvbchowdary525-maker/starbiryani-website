@@ -289,7 +289,7 @@ export default function Hero({ selectedDish, setSelectedDish, images = {} }: Her
             </div>
 
             {/* RIGHT COLUMN — CARDS */}
-            <div style={{ display: "flex", flexDirection: "column", gap: "12px", alignSelf: "center" }}>
+            <div className="dish-cards" style={{ display: "flex", flexDirection: "column", gap: "12px", alignSelf: "center" }}>
               {DISHES.map((d, i) => {
                 const active = selectedDish === d.id;
                 return (

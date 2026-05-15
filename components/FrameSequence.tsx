@@ -343,6 +343,7 @@ export default function FrameSequence({
         style={{
           width: "100%",
           height: "100vh",
+          height: "100dvh",
           backgroundColor: "var(--maroon-deep)",
           position: "relative",
           overflow: "hidden",
@@ -382,6 +383,7 @@ export default function FrameSequence({
           <>
             <div
               ref={vignetteRef}
+              className="fs-vignette"
               style={{
                 position: "absolute",
                 inset: 0,
@@ -397,10 +399,12 @@ export default function FrameSequence({
                 ref={(el) => {
                   panelRefs.current[i] = el;
                 }}
+                className="fs-panel"
                 style={getPanelStyle(panel.align)}
               >
                 {panel.eyebrow && (
                   <div
+                    className="fs-eyebrow"
                     style={{
                       fontFamily: "var(--font-caps)",
                       fontSize: "10px",
@@ -413,6 +417,7 @@ export default function FrameSequence({
                   </div>
                 )}
                 <h3
+                  className="fs-headline"
                   style={{
                     fontFamily: "var(--font-display)",
                     fontStyle: "italic",
@@ -428,8 +433,9 @@ export default function FrameSequence({
                   {panel.headline}
                 </h3>
                 {panel.stat && (
-                  <div style={{ display: "flex", alignItems: "baseline", gap: "8px", marginTop: "8px" }}>
+                  <div className="fs-stat" style={{ display: "flex", alignItems: "baseline", gap: "8px", marginTop: "8px" }}>
                     <span
+                      className="fs-stat-value"
                       style={{
                         fontFamily: "var(--font-display)",
                         fontStyle: "italic",
@@ -442,6 +448,7 @@ export default function FrameSequence({
                       {panel.stat.value}
                     </span>
                     <span
+                      className="fs-stat-unit"
                       style={{
                         fontFamily: "var(--font-caps)",
                         fontSize: "14px",
@@ -454,6 +461,7 @@ export default function FrameSequence({
                       {panel.stat.unit}
                     </span>
                     <span
+                      className="fs-stat-label"
                       style={{
                         fontFamily: "var(--font-body)",
                         fontSize: "11px",
@@ -471,6 +479,7 @@ export default function FrameSequence({
                 )}
                 {panel.body && (
                   <p
+                    className="fs-body"
                     style={{
                       fontFamily: "var(--font-body)",
                       fontSize: "13px",
@@ -493,6 +502,7 @@ export default function FrameSequence({
                 ref={(el) => {
                   captionRefs.current[i] = el;
                 }}
+                className="fs-caption"
                 style={{
                   position: "absolute",
                   bottom: "48px",
@@ -523,6 +533,7 @@ export default function FrameSequence({
           {panels.map((panel, i) => (
             <div
               key={`mob-${i}`}
+              className="fs-panel"
               style={{
                 display: "flex",
                 flexDirection: "column",
@@ -534,6 +545,7 @@ export default function FrameSequence({
             >
               {panel.eyebrow && (
                 <div
+                  className="fs-eyebrow"
                   style={{
                     fontFamily: "var(--font-caps)",
                     fontSize: "10px",
@@ -546,6 +558,7 @@ export default function FrameSequence({
                 </div>
               )}
               <h3
+                className="fs-headline"
                 style={{
                   fontFamily: "var(--font-display)",
                   fontStyle: "italic",
@@ -559,8 +572,9 @@ export default function FrameSequence({
                 {panel.headline}
               </h3>
               {panel.stat && (
-                <div style={{ display: "flex", alignItems: "baseline", gap: "8px", marginTop: "8px" }}>
+                <div className="fs-stat" style={{ display: "flex", alignItems: "baseline", gap: "8px", marginTop: "8px" }}>
                   <span
+                    className="fs-stat-value"
                     style={{
                       fontFamily: "var(--font-display)",
                       fontStyle: "italic",
@@ -573,6 +587,7 @@ export default function FrameSequence({
                     {panel.stat.value}
                   </span>
                   <span
+                    className="fs-stat-unit"
                     style={{
                       fontFamily: "var(--font-caps)",
                       fontSize: "12px",
@@ -588,6 +603,7 @@ export default function FrameSequence({
               )}
               {panel.body && (
                 <p
+                  className="fs-body"
                   style={{
                     fontFamily: "var(--font-body)",
                     fontSize: "13px",

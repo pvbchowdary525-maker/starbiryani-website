@@ -149,3 +149,118 @@ html, body {
   transform-origin: top center;
   transform: translateZ(0);
 }
+
+/* ── FrameSequence mobile layout ────────────────────────
+   On phones the canvas is full-bleed and every panel
+   collapses to a single bottom-anchored column with a
+   dark backdrop for readability. Desktop is untouched. */
+@media (max-width: 767px) {
+
+  /* Panel: bottom of viewport, full width, no centring math */
+  .fs-panel {
+    left: 16px !important;
+    right: 16px !important;
+    top: auto !important;
+    bottom: 96px !important;
+    transform: none !important;
+    max-width: none !important;
+    text-align: left !important;
+    z-index: 12;
+  }
+
+  /* Backdrop behind panel for legibility against the canvas */
+  .fs-panel::before {
+    content: '';
+    position: absolute;
+    inset: -20px -16px -16px -16px;
+    background: linear-gradient(
+      to top,
+      rgba(0,0,0,0.78) 0%,
+      rgba(0,0,0,0.55) 60%,
+      rgba(0,0,0,0) 100%
+    );
+    z-index: -1;
+    pointer-events: none;
+    border-radius: 4px;
+  }
+
+  /* Hide the desktop vignettes — we use our own backdrop above */
+  .fs-vignette {
+    display: none !important;
+  }
+
+  .fs-eyebrow {
+    font-size: 9px !important;
+    letter-spacing: 0.28em !important;
+  }
+
+  .fs-headline {
+    font-size: clamp(28px, 8vw, 40px) !important;
+    line-height: 1.05 !important;
+  }
+
+  .fs-stat-value {
+    font-size: clamp(40px, 13vw, 56px) !important;
+  }
+
+  .fs-stat-unit  { font-size: 12px !important; }
+  .fs-stat-label { font-size: 10px !important; }
+
+  .fs-body {
+    font-size: 12px !important;
+    line-height: 1.7 !important;
+    max-width: none !important;
+  }
+
+  /* Overlay captions — smaller on mobile, sit above the panel */
+  .fs-caption {
+    font-size: clamp(28px, 8vw, 44px) !important;
+    bottom: auto !important;
+    top: 24px !important;
+    padding: 0 16px;
+  }
+
+  .hero-grid {
+    display: grid;
+    grid-template-columns: 1fr !important;
+    gap: 32px !important;
+    padding-top: 120px !important;
+  }
+
+  .hero-grid > * {
+    text-align: center;
+  }
+
+  /* Stack the right-side dish cards horizontally instead of
+     vertically so they fit on a narrow viewport without taking
+     three full screens of scroll */
+  .hero-grid .dish-cards {
+    flex-direction: row !important;
+    overflow-x: auto;
+    gap: 8px !important;
+    padding: 0 16px;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+  }
+  .hero-grid .dish-cards::-webkit-scrollbar { display: none; }
+  .hero-grid .dish-cards > * {
+    flex: 0 0 80%;
+    scroll-snap-align: center;
+  }
+
+  .compare-grid {
+    grid-template-columns: 1fr !important;
+    gap: 16px !important;
+  }
+
+  .footer-grid {
+    grid-template-columns: 1fr !important;
+    gap: 40px !important;
+  }
+
+  .nav-links { display: none !important; }
+  .navbar-pill {
+    padding: 0 4px !important;
+    height: 48px !important;
+  }
+}

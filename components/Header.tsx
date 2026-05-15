@@ -72,7 +72,7 @@ export default function Header({ cartCount }: HeaderProps) {
       </div>
 
       {/* NAV LINKS */}
-      <div style={{ display: "flex", height: "100%", alignItems: "center", padding: "0 10px", flex: 1, overflowX: "auto" }} className="scrollbar-hide">
+      <div className="nav-links scrollbar-hide" style={{ display: "flex", height: "100%", alignItems: "center", padding: "0 10px", flex: 1, overflowX: "auto" }}>
         {navLinks.map((link) => (
           <Link
             key={link.label}
