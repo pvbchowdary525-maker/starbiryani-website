@@ -1,0 +1,151 @@
+﻿@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Inter:wght@300;400;500;600&family=Cinzel:wght@400;500;600&display=swap');
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@theme {
+  --font-display: "Cormorant Garamond", ui-serif, serif;
+  --font-body:    "Inter", ui-sans-serif, sans-serif;
+  --font-caps:    "Cinzel", ui-serif, serif;
+}
+
+:root {
+  --saffron: #E89A2B;
+  --saffron-glow: #F5B544;
+  --maroon: #5A1414;
+  --maroon-deep: #2E0808;
+  --cream: #F5EDDC;
+  --cream-warm: #EFE2C6;
+  --gold: #C9A24B;
+  --ink: #1A0A0A;
+  --muted: rgba(26,10,10,0.55);
+  --faint: rgba(26,10,10,0.28);
+  --ease-luxury: cubic-bezier(0.19, 1, 0.22, 1);
+  --ease-text:   cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+html, body {
+  margin: 0;
+  background-color: var(--cream);
+  color: var(--ink);
+  font-family: var(--font-body);
+  overflow-x: hidden;
+  scroll-behavior: smooth;
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection { background: var(--saffron); color: var(--maroon-deep); }
+
+.card {
+  background: white;
+  border: 1px solid rgba(26,10,10,0.06);
+  box-shadow: 0 2px 20px rgba(0,0,0,0.05);
+  border-radius: 3px;
+  transition: box-shadow 0.5s var(--ease-luxury), transform 0.5s var(--ease-luxury);
+}
+.card:hover { box-shadow: 0 8px 48px rgba(0,0,0,0.10); transform: translateY(-2px); }
+
+.card-active {
+  background: var(--saffron);
+  color: var(--maroon-deep);
+  border-radius: 3px;
+  box-shadow: 0 8px 40px rgba(232,154,43,0.35);
+}
+
+@keyframes scrollDot {
+  0%   { transform: translateY(0);    opacity: 0.7; }
+  80%  { transform: translateY(32px); opacity: 0; }
+  100% { transform: translateY(32px); opacity: 0; }
+}
+.scroll-dot { animation: scrollDot 2s var(--ease-luxury) infinite; }
+
+.navbar-pill {
+  position: fixed;
+  top: 18px; left: 50%;
+  transform: translateX(-50%);
+  z-index: 40;
+  display: flex; align-items: center;
+  height: 52px;
+  padding: 0 6px;
+  border-radius: 100px;
+  background: rgba(245,237,220,0.82);
+  backdrop-filter: blur(48px) saturate(210%);
+  -webkit-backdrop-filter: blur(48px) saturate(210%);
+  border: 1px solid rgba(255,255,255,0.85);
+  box-shadow: 0 8px 40px rgba(46,8,8,0.10), 0 2px 0 rgba(255,255,255,0.7) inset;
+  transition: background 0.5s ease, box-shadow 0.5s ease;
+  white-space: nowrap;
+}
+.navbar-pill.scrolled {
+  background: rgba(245,237,220,0.96);
+  box-shadow: 0 12px 48px rgba(46,8,8,0.15), 0 2px 0 rgba(255,255,255,0.85) inset;
+}
+
+.cta-pill {
+  background: var(--saffron);
+  color: var(--maroon-deep);
+  border-radius: 100px;
+  padding: 12px 28px;
+  font-family: var(--font-caps);
+  font-size: 11px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.3s ease, transform 0.3s ease;
+}
+.cta-pill:hover { background: var(--saffron-glow); transform: translateY(-1px); }
+
+.scrollbar-hide { -ms-overflow-style: none; scrollbar-width: none; }
+.scrollbar-hide::-webkit-scrollbar { display: none; }
+
+/* -- Sticky stack effect -----------------------------
+   How it works:
+   Every .stack-card sticks to top:0 as you scroll past it.
+   The card stays fully painted and visible underneath all
+   cards that come after it.
+   The NEXT card slides up from below and overlaps it —
+   giving the "pages stacking on top of each other" effect.
+   z-index increments via --stack-index so each new card
+   sits on top of all previous cards.
+   The scale/dim/round animation on the card being buried
+   is driven by a tiny GSAP ScrollTrigger added in Step 4.
+   The section's own natural height is fully preserved —
+   no 100vh clipping, no height overrides.
+------------------------------------------------------- */
+
+.stack-card {
+  position: sticky;
+  top: 0;
+  z-index: var(--stack-index, 1);
+  isolation: isolate;
+}
+
+.stack-card-inner {
+  width: 100%;
+  height: 100%;
+  transform-origin: top center;
+  transform: translateZ(0);
+  will-change: transform, filter;
+  border-radius: 0px;
+}
+
+/* -- Frame sequence and footer never stack ----------- */
+.no-stack {
+  position: relative;
+  z-index: 100;
+}
+
+
+/* Card that slides IN over others — normal flow, not sticky */
+.stack-card-incoming {
+  position: relative;
+  z-index: var(--stack-index, 1);
+  isolation: isolate;
+}
+
+.stack-card-incoming .stack-card-inner {
+  width: 100%;
+  height: 100%;
+  transform-origin: top center;
+  transform: translateZ(0);
+}
